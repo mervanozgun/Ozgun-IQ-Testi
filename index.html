@@ -1,0 +1,1397 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>Özgün IQ Testi - 40 Soru</title>
+    <script src="https://html2canvas.hertzen.com/dist/html2canvas.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gif.js/0.2.0/gif.js"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            -webkit-tap-highlight-color: transparent;
+        }
+
+        :root {
+            --primary: #4361ee;
+            --secondary: #3a0ca3;
+            --accent: #7209b7;
+            --success: #4cc9f0;
+            --warning: #f72585;
+            --light: #f8f9fa;
+            --dark: #212529;
+        }
+
+        body {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            padding: 15px;
+            color: var(--dark);
+            overflow-x: hidden;
+        }
+
+        .container {
+            max-width: 1000px;
+            margin: 0 auto;
+            background: white;
+            border-radius: 20px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3);
+            overflow: hidden;
+            animation: fadeIn 0.8s ease;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .header {
+            background: linear-gradient(135deg, var(--secondary) 0%, var(--accent) 100%);
+            color: white;
+            padding: 30px 20px;
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .header h1 {
+            font-size: clamp(1.8rem, 5vw, 2.8rem);
+            margin-bottom: 10px;
+            text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.3);
+        }
+
+        .header p {
+            font-size: clamp(1rem, 3vw, 1.2rem);
+            opacity: 0.9;
+            max-width: 600px;
+            margin: 0 auto;
+        }
+
+        .test-info {
+            display: flex;
+            justify-content: space-between;
+            background: var(--light);
+            padding: 12px 20px;
+            border-bottom: 1px solid #e0e0e0;
+            flex-wrap: wrap;
+            gap: 10px;
+        }
+
+        .info-item {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            font-weight: 600;
+            color: var(--secondary);
+            font-size: clamp(0.8rem, 3vw, 1rem);
+        }
+
+        .progress-container {
+            padding: 15px 20px 0;
+            background: white;
+        }
+
+        .progress-bar {
+            width: 100%;
+            height: 10px;
+            background: #e0e0e0;
+            border-radius: 5px;
+            overflow: hidden;
+            margin-bottom: 8px;
+            box-shadow: inset 0 1px 3px rgba(0, 0, 0, 0.2);
+        }
+
+        .progress {
+            height: 100%;
+            background: linear-gradient(90deg, var(--success), var(--primary));
+            width: 0%;
+            transition: width 0.5s ease;
+            border-radius: 5px;
+        }
+
+        .progress-text {
+            display: flex;
+            justify-content: space-between;
+            font-weight: 600;
+            color: var(--dark);
+            font-size: clamp(0.8rem, 3vw, 1rem);
+        }
+
+        .test-section {
+            padding: 20px;
+            min-height: 400px;
+        }
+
+        .question {
+            background: var(--light);
+            border-radius: 15px;
+            padding: 25px 20px;
+            margin-bottom: 20px;
+            border-left: 6px solid var(--primary);
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+            animation: slideIn 0.5s ease;
+            position: relative;
+            overflow: hidden;
+        }
+
+        @keyframes slideIn {
+            from { opacity: 0; transform: translateX(15px); }
+            to { opacity: 1; transform: translateX(0); }
+        }
+
+        .question-number {
+            position: absolute;
+            top: 12px;
+            right: 15px;
+            background: var(--primary);
+            color: white;
+            width: 35px;
+            height: 35px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: bold;
+            font-size: 0.9rem;
+            box-shadow: 0 3px 8px rgba(0, 0, 0, 0.2);
+        }
+
+        .question h3 {
+            color: var(--dark);
+            margin-bottom: 15px;
+            font-size: clamp(1.1rem, 4vw, 1.4rem);
+            line-height: 1.4;
+            padding-right: 45px;
+        }
+
+        .options {
+            display: grid;
+            gap: 12px;
+        }
+
+        .option {
+            background: white;
+            border: 2px solid #e0e0e0;
+            border-radius: 10px;
+            padding: 16px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            font-size: clamp(1rem, 3vw, 1.1rem);
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            -webkit-user-select: none;
+            user-select: none;
+        }
+
+        .option:active {
+            transform: scale(0.98);
+        }
+
+        .option:hover {
+            border-color: var(--primary);
+            background: #f0f8ff;
+        }
+
+        .option.selected {
+            border-color: var(--success);
+            background: #e8f5e8;
+            transform: translateY(-2px);
+            box-shadow: 0 4px 12px rgba(76, 201, 240, 0.3);
+        }
+
+        .option-letter {
+            background: var(--primary);
+            color: white;
+            width: 32px;
+            height: 32px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: bold;
+            font-size: 0.9rem;
+            flex-shrink: 0;
+        }
+
+        .option.selected .option-letter {
+            background: var(--success);
+        }
+
+        .navigation {
+            display: flex;
+            justify-content: space-between;
+            margin-top: 30px;
+            gap: 15px;
+            flex-wrap: wrap;
+        }
+
+        button {
+            padding: 14px 20px;
+            border: none;
+            border-radius: 10px;
+            font-size: clamp(0.9rem, 3vw, 1.1rem);
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+            flex: 1;
+            min-width: 140px;
+            -webkit-user-select: none;
+            user-select: none;
+        }
+
+        button:active {
+            transform: scale(0.95);
+        }
+
+        .btn-prev {
+            background: #95a5a6;
+            color: white;
+        }
+
+        .btn-next {
+            background: var(--primary);
+            color: white;
+        }
+
+        .btn-submit {
+            background: var(--success);
+            color: white;
+            display: none;
+        }
+
+        .btn-prev:hover { background: #7f8c8d; }
+        .btn-next:hover { background: #3a0ca3; }
+        .btn-submit:hover { background: #38b2e6; }
+
+        .result-section {
+            padding: 30px 20px;
+            text-align: center;
+            display: none;
+            animation: fadeIn 0.8s ease;
+        }
+
+        .result-card {
+            background: linear-gradient(135deg, #ffd89b 0%, #19547b 100%);
+            color: white;
+            padding: 30px 20px;
+            border-radius: 20px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3);
+            margin-bottom: 30px;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .iq-score {
+            font-size: clamp(3rem, 10vw, 5rem);
+            font-weight: bold;
+            margin: 15px 0;
+            text-shadow: 3px 3px 6px rgba(0, 0, 0, 0.3);
+            animation: pulse 2s infinite;
+        }
+
+        @keyframes pulse {
+            0% { transform: scale(1); }
+            50% { transform: scale(1.05); }
+            100% { transform: scale(1); }
+        }
+
+        .result-text {
+            font-size: clamp(1.3rem, 4vw, 1.8rem);
+            margin-bottom: 15px;
+            font-weight: 700;
+        }
+
+        .result-description {
+            font-size: clamp(1rem, 3vw, 1.2rem);
+            line-height: 1.5;
+            opacity: 0.9;
+            max-width: 600px;
+            margin: 0 auto;
+        }
+
+        .action-buttons {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+            gap: 12px;
+            margin-top: 30px;
+        }
+
+        .action-btn {
+            padding: 14px 16px;
+            border: none;
+            border-radius: 10px;
+            font-size: clamp(0.9rem, 3vw, 1.1rem);
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            background: var(--dark);
+            color: white;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+            -webkit-user-select: none;
+            user-select: none;
+        }
+
+        .action-btn:active {
+            transform: scale(0.95);
+        }
+
+        .btn-download { background: var(--primary); }
+        .btn-gif { background: var(--success); }
+        .btn-share { background: var(--accent); }
+        .btn-analysis { background: #f39c12; }
+
+        .share-buttons {
+            display: flex;
+            justify-content: center;
+            gap: 12px;
+            margin-top: 25px;
+            flex-wrap: wrap;
+        }
+
+        .share-btn {
+            width: 45px;
+            height: 45px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-size: 1.2rem;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            -webkit-user-select: none;
+            user-select: none;
+        }
+
+        .share-btn:active {
+            transform: scale(0.9);
+        }
+
+        .facebook { background: #3b5998; }
+        .twitter { background: #1da1f2; }
+        .whatsapp { background: #25d366; }
+        .instagram { background: #e4405f; }
+
+        .loading {
+            display: none;
+            text-align: center;
+            padding: 40px 20px;
+        }
+
+        .spinner {
+            border: 5px solid #f3f3f3;
+            border-top: 5px solid var(--primary);
+            border-radius: 50%;
+            width: 50px;
+            height: 50px;
+            animation: spin 1s linear infinite;
+            margin: 0 auto 20px;
+        }
+
+        @keyframes spin {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(360deg); }
+        }
+
+        .gif-loading {
+            display: none;
+            text-align: center;
+            padding: 20px;
+            background: rgba(255, 255, 255, 0.9);
+            border-radius: 10px;
+            margin: 20px 0;
+        }
+
+        .analysis-section {
+            display: none;
+            background: var(--light);
+            border-radius: 15px;
+            padding: 25px;
+            margin-top: 20px;
+            text-align: left;
+            animation: slideIn 0.5s ease;
+        }
+
+        .analysis-section h3 {
+            color: var(--secondary);
+            margin-bottom: 20px;
+            text-align: center;
+            font-size: 1.5rem;
+        }
+
+        .analysis-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+            gap: 15px;
+            margin-bottom: 20px;
+        }
+
+        .analysis-item {
+            background: white;
+            border-radius: 10px;
+            padding: 15px;
+            text-align: center;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+        }
+
+        .analysis-value {
+            font-size: 1.8rem;
+            font-weight: bold;
+            color: var(--primary);
+            margin-bottom: 5px;
+        }
+
+        .analysis-label {
+            font-size: 0.9rem;
+            color: var(--dark);
+            opacity: 0.8;
+        }
+
+        .questions-review {
+            margin-top: 25px;
+        }
+
+        .question-review {
+            background: white;
+            border-radius: 10px;
+            padding: 15px;
+            margin-bottom: 15px;
+            border-left: 4px solid #e0e0e0;
+        }
+
+        .question-review.correct {
+            border-left-color: var(--success);
+        }
+
+        .question-review.incorrect {
+            border-left-color: var(--warning);
+        }
+
+        .review-question {
+            font-weight: 600;
+            margin-bottom: 8px;
+        }
+
+        .review-answer {
+            display: flex;
+            justify-content: space-between;
+            font-size: 0.9rem;
+        }
+
+        .user-answer, .correct-answer {
+            padding: 5px 10px;
+            border-radius: 5px;
+        }
+
+        .user-answer.correct {
+            background: #e8f5e8;
+            color: #2e7d32;
+        }
+
+        .user-answer.incorrect {
+            background: #ffebee;
+            color: #c62828;
+        }
+
+        .correct-answer {
+            background: #e3f2fd;
+            color: #1565c0;
+        }
+
+        @media (max-width: 480px) {
+            body {
+                padding: 10px;
+            }
+            
+            .container {
+                border-radius: 15px;
+            }
+            
+            .header {
+                padding: 25px 15px;
+            }
+            
+            .test-info {
+                padding: 10px 15px;
+                justify-content: center;
+            }
+            
+            .test-section {
+                padding: 15px;
+            }
+            
+            .question {
+                padding: 20px 15px;
+            }
+            
+            .navigation {
+                flex-direction: column;
+            }
+            
+            button {
+                min-width: 100%;
+            }
+            
+            .action-buttons {
+                grid-template-columns: 1fr;
+            }
+            
+            .analysis-grid {
+                grid-template-columns: 1fr 1fr;
+            }
+        }
+
+        .matrix-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 8px;
+            margin: 15px 0;
+            max-width: 300px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+
+        .matrix-cell {
+            border: 2px solid #ddd;
+            border-radius: 8px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.3rem;
+            font-weight: bold;
+            aspect-ratio: 1;
+            background: white;
+            min-height: 60px;
+        }
+
+        .touch-message {
+            text-align: center;
+            color: var(--primary);
+            font-size: 0.9rem;
+            margin-top: 10px;
+            display: none;
+        }
+
+        @media (hover: none) and (pointer: coarse) {
+            .touch-message {
+                display: block;
+            }
+            
+            .option:hover {
+                border-color: #e0e0e0;
+                background: white;
+            }
+            
+            .option.selected:hover {
+                border-color: var(--success);
+                background: #e8f5e8;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <h1><i class="fas fa-brain"></i> Özgün IQ Testi</h1>
+            <p>40 soruluk kapsamlı zeka testi ile IQ seviyenizi ölçün</p>
+        </div>
+
+        <div class="test-info">
+            <div class="info-item">
+                <i class="fas fa-question-circle"></i>
+                <span>40 Soru</span>
+            </div>
+            <div class="info-item">
+                <i class="fas fa-clock"></i>
+                <span>30-40 Dakika</span>
+            </div>
+            <div class="info-item">
+                <i class="fas fa-chart-line"></i>
+                <span>Detaylı Analiz</span>
+            </div>
+        </div>
+
+        <div class="progress-container">
+            <div class="progress-bar">
+                <div class="progress" id="progressBar"></div>
+            </div>
+            <div class="progress-text">
+                <span>İlerleme</span>
+                <span id="progressText">0/40</span>
+            </div>
+        </div>
+
+        <div class="test-section" id="testSection">
+            <div id="questionsContainer">
+                <!-- Sorular JavaScript ile buraya eklenecek -->
+            </div>
+
+            <div class="touch-message">
+                <i class="fas fa-hand-pointer"></i> Seçeneklere dokunun
+            </div>
+
+            <div class="navigation">
+                <button class="btn-prev" onclick="prevQuestion()">
+                    <i class="fas fa-arrow-left"></i> Önceki
+                </button>
+                <button class="btn-next" onclick="nextQuestion()">
+                    Sonraki <i class="fas fa-arrow-right"></i>
+                </button>
+                <button class="btn-submit" onclick="submitTest()">
+                    <i class="fas fa-paper-plane"></i> Testi Tamamla
+                </button>
+            </div>
+        </div>
+
+        <div class="loading" id="loadingSection">
+            <div class="spinner"></div>
+            <h3>Sonuçlarınız Hesaplanıyor...</h3>
+            <p>Lütfen bekleyin, bu birkaç saniye sürebilir.</p>
+        </div>
+
+        <div class="result-section" id="resultSection">
+            <div class="gif-loading" id="gifLoading">
+                <div class="spinner"></div>
+                <h3>GIF Hazırlanıyor...</h3>
+                <p>Bu işlem birkaç saniye sürebilir.</p>
+            </div>
+            
+            <div class="result-card" id="resultCard">
+                <h2><i class="fas fa-trophy"></i> IQ Test Sonucunuz</h2>
+                <div class="iq-score" id="iqScore">0</div>
+                <div class="result-text" id="resultText">Sonuç Değerlendirmesi</div>
+                <div class="result-description" id="resultDescription">
+                    Test sonucunuz aşağıdaki gibidir. Bu sonuç tahmini bir değerdir ve profesyonel bir değerlendirme yerine geçmez.
+                </div>
+            </div>
+
+            <div class="action-buttons">
+                <button class="action-btn btn-download" onclick="downloadResult()">
+                    <i class="fas fa-download"></i> JPG İndir
+                </button>
+                <button class="action-btn btn-gif" onclick="createGIF()">
+                    <i class="fas fa-film"></i> GIF Oluştur
+                </button>
+                <button class="action-btn btn-analysis" onclick="toggleAnalysis()">
+                    <i class="fas fa-chart-bar"></i> Detaylı Analiz
+                </button>
+                <button class="action-btn btn-share" onclick="shareResult()">
+                    <i class="fas fa-share-alt"></i> Paylaş
+                </button>
+            </div>
+
+            <div class="share-buttons">
+                <div class="share-btn facebook" onclick="shareSocial('facebook')">
+                    <i class="fab fa-facebook-f"></i>
+                </div>
+                <div class="share-btn twitter" onclick="shareSocial('twitter')">
+                    <i class="fab fa-twitter"></i>
+                </div>
+                <div class="share-btn whatsapp" onclick="shareSocial('whatsapp')">
+                    <i class="fab fa-whatsapp"></i>
+                </div>
+                <div class="share-btn instagram" onclick="shareSocial('instagram')">
+                    <i class="fab fa-instagram"></i>
+                </div>
+            </div>
+
+            <div class="analysis-section" id="analysisSection">
+                <h3><i class="fas fa-chart-pie"></i> Detaylı Test Analizi</h3>
+                
+                <div class="analysis-grid">
+                    <div class="analysis-item">
+                        <div class="analysis-value" id="correctCount">0</div>
+                        <div class="analysis-label">Doğru Cevap</div>
+                    </div>
+                    <div class="analysis-item">
+                        <div class="analysis-value" id="incorrectCount">0</div>
+                        <div class="analysis-label">Yanlış Cevap</div>
+                    </div>
+                    <div class="analysis-item">
+                        <div class="analysis-value" id="accuracyRate">0%</div>
+                        <div class="analysis-label">Doğruluk Oranı</div>
+                    </div>
+                    <div class="analysis-item">
+                        <div class="analysis-value" id="timeSpent">0 dk</div>
+                        <div class="analysis-label">Geçen Süre</div>
+                    </div>
+                </div>
+                
+                <div class="questions-review" id="questionsReview">
+                    <!-- Soru incelemeleri buraya eklenecek -->
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Test soruları ve cevapları
+        const questions = [
+            {
+                question: "Aşağıdaki şekillerden hangisi diğerlerinden farklıdır?",
+                options: ["Kare", "Daire", "Üçgen", "Küp", "Beşgen"],
+                correct: 3,
+                type: "text"
+            },
+            {
+                question: "2, 4, 8, 16, ... dizisinde sonraki sayı nedir?",
+                options: ["24", "32", "36", "40", "48"],
+                correct: 1,
+                type: "text"
+            },
+            {
+                question: "Aşağıdaki kelimelerden hangisi diğerleriyle anlam olarak en az ilişkilidir?",
+                options: ["Kitap", "Defter", "Kalem", "Silgi", "Bilgisayar"],
+                correct: 4,
+                type: "text"
+            },
+            {
+                question: "Bir baba 45, oğlu 15 yaşındadır. Kaç yıl sonra babanın yaşı oğlunun yaşının 2 katı olur?",
+                options: ["10", "15", "20", "25", "30"],
+                correct: 1,
+                type: "text"
+            },
+            {
+                question: "Aşağıdaki şekil dizisinde soru işareti yerine hangi şekil gelmelidir? (▲ ► ▼ ?)",
+                options: ["►", "◄", "▲", "▼", "●"],
+                correct: 1,
+                type: "text"
+            },
+            {
+                question: "ELMA - ARMUT ilişkisi hangi şıkta doğru verilmiştir?",
+                options: ["Portakal - Muz", "Havuç - Turp", "Gül - Lale", "Kedi - Köpek", "Araba - Bisiklet"],
+                correct: 2,
+                type: "text"
+            },
+            {
+                question: "3, 7, 15, 31, ... dizisinde sonraki sayı nedir?",
+                options: ["47", "53", "63", "67", "71"],
+                correct: 2,
+                type: "text"
+            },
+            {
+                question: "Aşağıdaki harf gruplarından hangisi diğerlerinden farklıdır?",
+                options: ["AEIOU", "BCDFG", "JKLMN", "PQRST", "VWXYZ"],
+                correct: 0,
+                type: "text"
+            },
+            {
+                question: "Bir saat 20 dakika geri kalıyor. Saat şu an 11:10'u gösteriyorsa, gerçek saat kaçtır?",
+                options: ["10:50", "11:30", "11:50", "12:10", "12:30"],
+                correct: 1,
+                type: "text"
+            },
+            {
+                question: "Aşağıdaki sayı dizisinde hangisi kuralı bozmaktadır? 2, 4, 6, 9, 10, 12, 14",
+                options: ["4", "6", "9", "10", "12"],
+                correct: 2,
+                type: "text"
+            },
+            {
+                question: "Bir kutuda 5 kırmızı, 4 mavi ve 3 yeşil top var. Rastgele çekilen bir topun mavi olmama olasılığı nedir?",
+                options: ["1/3", "2/3", "1/4", "3/4", "4/5"],
+                correct: 1,
+                type: "text"
+            },
+            {
+                question: "Aşağıdaki kelimelerden hangisi diğerlerinden farklıdır?",
+                options: ["GÖZ", "KULAK", "BURUN", "AĞIZ", "BEYİN"],
+                correct: 4,
+                type: "text"
+            },
+            {
+                question: "Bir sınıftaki öğrenciler sıralara ikişer ikişer oturursa 5 öğrenci ayakta kalıyor. Üçer üçer otururlarsa 5 sıra boş kalıyor. Sınıfta kaç öğrenci vardır?",
+                options: ["25", "30", "35", "40", "45"],
+                correct: 3,
+                type: "text"
+            },
+            {
+                question: "Aşağıdaki şekil matrisinde soru işareti yerine ne gelmelidir?",
+                options: ["1", "2", "3", "4", "5"],
+                correct: 2,
+                type: "matrix",
+                matrix: [
+                    ["1", "2", "3"],
+                    ["4", "5", "6"],
+                    ["7", "8", "?"]
+                ]
+            },
+            {
+                question: "Hangi kelime diğerlerinden farklıdır?",
+                options: ["YÜZME", "KOŞMA", "ATLAMA", "ZIPLAMA", "DÜŞÜNME"],
+                correct: 4,
+                type: "text"
+            },
+            {
+                question: "Bir araç 60 km/s hızla 3 saat, 80 km/s hızla 2 saat gidiyor. Ortalama hızı nedir?",
+                options: ["66 km/s", "68 km/s", "70 km/s", "72 km/s", "74 km/s"],
+                correct: 1,
+                type: "text"
+            },
+            {
+                question: "2, 3, 5, 7, 11, ... dizisinde sonraki sayı nedir?",
+                options: ["13", "15", "17", "19", "21"],
+                correct: 0,
+                type: "text"
+            },
+            {
+                question: "Aşağıdaki şekillerden hangisi diğerlerinden farklıdır?",
+                options: ["Küre", "Koni", "Silindir", "Kare", "Piramit"],
+                correct: 3,
+                type: "text"
+            },
+            {
+                question: "Bir sınıfta 24 öğrenci var. Kızların sayısı erkeklerin sayısının 2 katıdır. Kaç kız öğrenci vardır?",
+                options: ["8", "12", "16", "18", "20"],
+                correct: 2,
+                type: "text"
+            },
+            {
+                question: "Hangi sayı diğerlerinden farklıdır?",
+                options: ["16", "25", "36", "49", "50"],
+                correct: 4,
+                type: "text"
+            },
+            {
+                question: "Bir kutunun ağırlığı 2 kg'dır. İçindeki nesneler kutudan 3 kg daha ağırdır. Kutunun toplam ağırlığı nedir?",
+                options: ["3 kg", "4 kg", "5 kg", "6 kg", "7 kg"],
+                correct: 2,
+                type: "text"
+            },
+            {
+                question: "Aşağıdaki kelimelerden hangisi diğerlerinden farklıdır?",
+                options: ["ELMA", "ARMUT", "PORTAKAL", "KİRAZ", "HAVUÇ"],
+                correct: 4,
+                type: "text"
+            },
+            {
+                question: "5 kişi birbirleriyle tokalaşıyor. Toplam kaç tokalaşma olur?",
+                options: ["5", "8", "10", "12", "15"],
+                correct: 2,
+                type: "text"
+            },
+            {
+                question: "Bir sayının 3 katının 5 eksiği 19'dur. Bu sayı kaçtır?",
+                options: ["6", "7", "8", "9", "10"],
+                correct: 2,
+                type: "text"
+            },
+            {
+                question: "Aşağıdaki şekil dizisinde soru işareti yerine ne gelmelidir? (■ ▲ ● ■ ? ●)",
+                options: ["▲", "●", "■", "♦", "♥"],
+                correct: 0,
+                type: "text"
+            },
+            {
+                question: "Hangi kelime diğerlerinden farklıdır?",
+                options: ["KIRMIZI", "MAVİ", "YEŞİL", "SARI", "TATLI"],
+                correct: 4,
+                type: "text"
+            },
+            {
+                question: "Bir çiftlikte tavuk ve tavşanlar var. Toplam 35 kafa ve 94 ayak var. Kaç tavşan vardır?",
+                options: ["10", "12", "14", "16", "18"],
+                correct: 1,
+                type: "text"
+            },
+            {
+                question: "2, 5, 10, 17, ... dizisinde sonraki sayı nedir?",
+                options: ["24", "26", "28", "30", "32"],
+                correct: 1,
+                type: "text"
+            },
+            {
+                question: "Aşağıdaki kelimelerden hangisi diğerlerinden farklıdır?",
+                options: ["İSTANBUL", "ANKARA", "İZMİR", "BURSA", "TÜRKİYE"],
+                correct: 4,
+                type: "text"
+            },
+            {
+                question: "Bir işi 6 işçi 12 günde bitiriyor. Aynı işi 8 işçi kaç günde bitirir?",
+                options: ["8", "9", "10", "11", "12"],
+                correct: 1,
+                type: "text"
+            },
+            {
+                question: "Aşağıdaki şekil matrisinde soru işareti yerine ne gelmelidir?",
+                options: ["▲", "▼", "◆", "●", "■"],
+                correct: 3,
+                type: "matrix",
+                matrix: [
+                    ["▲", "●", "■"],
+                    ["●", "■", "▲"],
+                    ["■", "?", "●"]
+                ]
+            },
+            {
+                question: "Bir sınıfta 28 öğrenci var. Matematikten geçenler 18, Türkçe'den geçenler 20, her iki dersten geçenler 15 kişi. Her iki dersten kalan kaç kişi var?",
+                options: ["3", "4", "5", "6", "7"],
+                correct: 2,
+                type: "text"
+            },
+            {
+                question: "1, 1, 2, 3, 5, 8, ... dizisinde sonraki sayı nedir?",
+                options: ["11", "12", "13", "14", "15"],
+                correct: 2,
+                type: "text"
+            },
+            {
+                question: "Aşağıdaki kelimelerden hangisi diğerlerinden farklıdır?",
+                options: ["KİTAP", "DEFTER", "KALEM", "SİLGİ", "OKUL"],
+                correct: 4,
+                type: "text"
+            },
+            {
+                question: "Bir araba 240 km'lik yolu 3 saatte gidiyor. Ortalama hızı nedir?",
+                options: ["70 km/s", "75 km/s", "80 km/s", "85 km/s", "90 km/s"],
+                correct: 2,
+                type: "text"
+            },
+            {
+                question: "Hangi sayı diğerlerinden farklıdır?",
+                options: ["8", "27", "64", "100", "125"],
+                correct: 3,
+                type: "text"
+            },
+            {
+                question: "Bir sınıfta kızların sayısı erkeklerin sayısının 3 katıdır. Sınıf mevcudu 32 ise kaç kız öğrenci vardır?",
+                options: ["16", "18", "20", "22", "24"],
+                correct: 4,
+                type: "text"
+            },
+            {
+                question: "2, 6, 18, 54, ... dizisinde sonraki sayı nedir?",
+                options: ["108", "126", "162", "188", "216"],
+                correct: 2,
+                type: "text"
+            },
+            {
+                question: "Aşağıdaki kelimelerden hangisi diğerlerinden farklıdır?",
+                options: ["GÜNEŞ", "AY", "YILDIZ", "BULUT", "GEZEGEN"],
+                correct: 3,
+                type: "text"
+            },
+            {
+                question: "Bir dikdörtgenin uzun kenarı kısa kenarının 2 katıdır. Çevresi 60 cm ise uzun kenarı kaç cm'dir?",
+                options: ["10", "15", "20", "25", "30"],
+                correct: 2,
+                type: "text"
+            }
+        ];
+
+        let currentQuestion = 0;
+        let userAnswers = new Array(questions.length).fill(-1);
+        let score = 0;
+        let startTime;
+        let endTime;
+
+        // Testi başlat
+        function initializeTest() {
+            startTime = new Date();
+            showQuestion();
+            updateProgress();
+        }
+
+        // Soruyu göster
+        function showQuestion() {
+            const container = document.getElementById('questionsContainer');
+            const question = questions[currentQuestion];
+            
+            let questionHTML = `
+                <div class="question">
+                    <div class="question-number">${currentQuestion + 1}</div>
+                    <h3>${question.question}</h3>
+            `;
+
+            // Matris tipi sorular için özel görünüm
+            if (question.type === "matrix" && question.matrix) {
+                questionHTML += `<div class="matrix-grid">`;
+                for (let i = 0; i < question.matrix.length; i++) {
+                    for (let j = 0; j < question.matrix[i].length; j++) {
+                        const cell = question.matrix[i][j];
+                        questionHTML += `<div class="matrix-cell">${cell === "?" ? "?" : cell}</div>`;
+                    }
+                }
+                questionHTML += `</div>`;
+            }
+
+            questionHTML += `
+                    <div class="options">
+                        ${question.options.map((option, index) => `
+                            <div class="option ${userAnswers[currentQuestion] === index ? 'selected' : ''}" 
+                                 onclick="selectOption(${index})">
+                                <div class="option-letter">${String.fromCharCode(65 + index)}</div>
+                                <div class="option-text">${option}</div>
+                            </div>
+                        `).join('')}
+                    </div>
+                </div>
+            `;
+
+            container.innerHTML = questionHTML;
+            updateNavigation();
+        }
+
+        // Seçenek seçme
+        function selectOption(optionIndex) {
+            userAnswers[currentQuestion] = optionIndex;
+            showQuestion();
+        }
+
+        // İlerleme çubuğunu güncelle
+        function updateProgress() {
+            const progress = ((currentQuestion + 1) / questions.length) * 100;
+            document.getElementById('progressBar').style.width = `${progress}%`;
+            document.getElementById('progressText').textContent = `${currentQuestion + 1}/${questions.length}`;
+        }
+
+        // Navigasyon butonlarını güncelle
+        function updateNavigation() {
+            const prevBtn = document.querySelector('.btn-prev');
+            const nextBtn = document.querySelector('.btn-next');
+            const submitBtn = document.querySelector('.btn-submit');
+
+            prevBtn.style.display = currentQuestion === 0 ? 'none' : 'flex';
+            nextBtn.style.display = currentQuestion === questions.length - 1 ? 'none' : 'flex';
+            submitBtn.style.display = currentQuestion === questions.length - 1 ? 'flex' : 'none';
+        }
+
+        // Sonraki soru
+        function nextQuestion() {
+            if (currentQuestion < questions.length - 1) {
+                currentQuestion++;
+                showQuestion();
+                updateProgress();
+            }
+        }
+
+        // Önceki soru
+        function prevQuestion() {
+            if (currentQuestion > 0) {
+                currentQuestion--;
+                showQuestion();
+                updateProgress();
+            }
+        }
+
+        // Testi gönder
+        function submitTest() {
+            endTime = new Date();
+            // Yükleniyor ekranını göster
+            document.getElementById('testSection').style.display = 'none';
+            document.getElementById('loadingSection').style.display = 'block';
+            
+            // Sonuçları hesaplamak için kısa bir gecikme
+            setTimeout(() => {
+                calculateScore();
+                showResults();
+                document.getElementById('loadingSection').style.display = 'none';
+            }, 1500);
+        }
+
+        // Puanı hesapla
+        function calculateScore() {
+            score = 0;
+            questions.forEach((question, index) => {
+                if (userAnswers[index] === question.correct) {
+                    score++;
+                }
+            });
+            
+            // IQ puanını hesapla (daha gerçekçi bir formül)
+            const baseIQ = 80;
+            const maxIQ = 160;
+            const percentage = score / questions.length;
+            const iqScore = baseIQ + (percentage * (maxIQ - baseIQ));
+            return Math.round(iqScore);
+        }
+
+        // Sonuçları göster
+        function showResults() {
+            const iqScore = calculateScore();
+            const testSection = document.getElementById('testSection');
+            const resultSection = document.getElementById('resultSection');
+            const iqScoreElement = document.getElementById('iqScore');
+            const resultTextElement = document.getElementById('resultText');
+            const resultDescriptionElement = document.getElementById('resultDescription');
+
+            testSection.style.display = 'none';
+            resultSection.style.display = 'block';
+
+            iqScoreElement.textContent = iqScore;
+
+            // IQ seviyesine göre değerlendirme
+            let resultText = '';
+            let description = '';
+
+            if (iqScore >= 140) {
+                resultText = 'Dahi Seviyesi';
+                description = 'Olağanüstü! Dahi seviyesinde bir zekaya sahipsiniz. Bu seviye nüfusun en üst %1\'lik dilimine denk gelmektedir.';
+            } else if (iqScore >= 130) {
+                resultText = 'Üstün Zeka';
+                description = 'Mükemmel! Üstün zeka seviyesine sahipsiniz. Bu seviye nüfusun en üst %2\'lik dilimine denk gelmektedir.';
+            } else if (iqScore >= 120) {
+                resultText = 'İleri Zeka';
+                description = 'Çok iyi! İleri zeka seviyesindesiniz. Bu sonuç yüksek bilişsel yeteneklere sahip olduğunuzu gösteriyor.';
+            } else if (iqScore >= 110) {
+                resultText = 'Yüksek Normal';
+                description = 'İyi! Ortalamanın üzerinde bir zeka seviyesine sahipsiniz. Bu seviye nüfusun %25\'lik dilimine denk gelmektedir.';
+            } else if (iqScore >= 90) {
+                resultText = 'Normal Zeka';
+                description = 'Normal zeka seviyesindesiniz. Bu seviye nüfusun büyük çoğunluğunu kapsamaktadır.';
+            } else if (iqScore >= 80) {
+                resultText = 'Düşük Normal';
+                description = 'Düşük normal zeka seviyesindesiniz. Bu sonuç bazı alanlarda destek ihtiyacı olabileceğini gösterebilir.';
+            } else {
+                resultText = 'Sınırda';
+                description = 'Zeka seviyeniz sınırda çıktı. Bu sonuç profesyonel bir değerlendirme almanızı öneririz.';
+            }
+
+            resultTextElement.textContent = resultText;
+            resultDescriptionElement.textContent = description;
+        }
+
+        // JPG olarak indir
+        function downloadResult() {
+            const resultCard = document.getElementById('resultCard');
+            
+            // Öğeyi görünür yap
+            resultCard.style.visibility = 'visible';
+            resultCard.style.display = 'block';
+            
+            html2canvas(resultCard, {
+                scale: 2,
+                useCORS: true,
+                logging: true,
+                backgroundColor: '#ffffff',
+                width: resultCard.offsetWidth,
+                height: resultCard.offsetHeight,
+                onclone: function(clonedDoc) {
+                    const clonedCard = clonedDoc.getElementById('resultCard');
+                    if (clonedCard) {
+                        clonedCard.style.visibility = 'visible';
+                        clonedCard.style.display = 'block';
+                    }
+                }
+            }).then(canvas => {
+                try {
+                    const link = document.createElement('a');
+                    link.download = `IQ_Test_Sonucu_${calculateScore()}.jpg`;
+                    link.href = canvas.toDataURL('image/jpeg', 0.9);
+                    document.body.appendChild(link);
+                    link.click();
+                    document.body.removeChild(link);
+                } catch (error) {
+                    console.error('İndirme hatası:', error);
+                    alert('JPG indirme işlemi başarısız oldu. Lütfen tekrar deneyin.');
+                }
+            }).catch(error => {
+                console.error('html2canvas hatası:', error);
+                alert('Görsel oluşturulamadı. Lütfen tekrar deneyin.');
+            });
+        }
+
+        // GIF oluşturma - DÜZELTİLDİ
+        function createGIF() {
+            const resultCard = document.getElementById('resultCard');
+            const gifLoading = document.getElementById('gifLoading');
+            
+            // Yükleniyor ekranını göster
+            gifLoading.style.display = 'block';
+            
+            // Sonuç kartını görünür yap
+            resultCard.style.visibility = 'visible';
+            resultCard.style.display = 'block';
+            
+            // Kısa bir gecikme ekle (render için)
+            setTimeout(() => {
+                html2canvas(resultCard, {
+                    scale: 1,
+                    useCORS: true,
+                    backgroundColor: '#ffffff',
+                    logging: false
+                }).then(canvas => {
+                    try {
+                        // GIF oluşturucuyu başlat
+                        const gif = new GIF({
+                            workers: 2,
+                            quality: 10,
+                            width: canvas.width,
+                            height: canvas.height,
+                            workerScript: 'https://cdnjs.cloudflare.com/ajax/libs/gif.js/0.2.0/gif.worker.js'
+                        });
+                        
+                        // Canvas'ı GIF'e ekle
+                        gif.addFrame(canvas, {delay: 2000});
+                        
+                        // GIF oluşturma tamamlandığında
+                        gif.on('finished', function(blob) {
+                            // GIF'i indir
+                            const link = document.createElement('a');
+                            link.download = `IQ_Test_Sonucu_${calculateScore()}.gif`;
+                            link.href = URL.createObjectURL(blob);
+                            document.body.appendChild(link);
+                            link.click();
+                            document.body.removeChild(link);
+                            
+                            // URL'yi temizle
+                            setTimeout(() => URL.revokeObjectURL(link.href), 100);
+                            
+                            // Yükleniyor ekranını gizle
+                            gifLoading.style.display = 'none';
+                        });
+                        
+                        // GIF oluşturma başlat
+                        gif.render();
+                        
+                    } catch (error) {
+                        console.error('GIF oluşturma hatası:', error);
+                        gifLoading.style.display = 'none';
+                        alert('GIF oluşturma başarısız oldu. Lütfen tekrar deneyin.');
+                    }
+                }).catch(error => {
+                    console.error('Canvas oluşturma hatası:', error);
+                    gifLoading.style.display = 'none';
+                    alert('Görsel oluşturulamadı. Lütfen tekrar deneyin.');
+                });
+            }, 500);
+        }
+
+        // Detaylı Analiz bölümünü aç/kapa
+        function toggleAnalysis() {
+            const analysisSection = document.getElementById('analysisSection');
+            
+            if (analysisSection.style.display === 'block') {
+                analysisSection.style.display = 'none';
+            } else {
+                analysisSection.style.display = 'block';
+                showDetailedAnalysis();
+            }
+        }
+
+        // Detaylı analizi göster
+        function showDetailedAnalysis() {
+            const correctCount = score;
+            const incorrectCount = questions.length - score;
+            const accuracyRate = Math.round((correctCount / questions.length) * 100);
+            
+            // Geçen süreyi hesapla
+            const timeDiff = (endTime - startTime) / 1000; // saniye cinsinden
+            const minutes = Math.floor(timeDiff / 60);
+            const seconds = Math.floor(timeDiff % 60);
+            const timeSpent = `${minutes} dk ${seconds} sn`;
+            
+            // İstatistikleri güncelle
+            document.getElementById('correctCount').textContent = correctCount;
+            document.getElementById('incorrectCount').textContent = incorrectCount;
+            document.getElementById('accuracyRate').textContent = `${accuracyRate}%`;
+            document.getElementById('timeSpent').textContent = timeSpent;
+            
+            // Soru incelemelerini oluştur
+            const questionsReview = document.getElementById('questionsReview');
+            let reviewHTML = '';
+            
+            questions.forEach((question, index) => {
+                const userAnswerIndex = userAnswers[index];
+                const isCorrect = userAnswerIndex === question.correct;
+                const userAnswerText = userAnswerIndex !== -1 ? question.options[userAnswerIndex] : 'Cevaplanmadı';
+                const correctAnswerText = question.options[question.correct];
+                
+                reviewHTML += `
+                    <div class="question-review ${isCorrect ? 'correct' : 'incorrect'}">
+                        <div class="review-question">${index + 1}. ${question.question}</div>
+                        <div class="review-answer">
+                            <div class="user-answer ${isCorrect ? 'correct' : 'incorrect'}">
+                                <strong>Sizin Cevabınız:</strong> ${userAnswerText}
+                            </div>
+                            ${!isCorrect ? `
+                            <div class="correct-answer">
+                                <strong>Doğru Cevap:</strong> ${correctAnswerText}
+                            </div>
+                            ` : ''}
+                        </div>
+                    </div>
+                `;
+            });
+            
+            questionsReview.innerHTML = reviewHTML;
+        }
+
+        // Sosyal medya paylaşımı
+        function shareResult() {
+            const iqScore = calculateScore();
+            const text = `IQ testi sonucum: ${iqScore}! Sen de kendi zeka seviyeni ölçmek ister misin?`;
+            
+            if (navigator.share) {
+                navigator.share({
+                    title: 'IQ Testi Sonucum',
+                    text: text,
+                    url: window.location.href,
+                })
+                .catch(error => console.log('Paylaşım hatası:', error));
+            } else {
+                // Fallback: panoya kopyala
+                navigator.clipboard.writeText(text + " " + window.location.href)
+                    .then(() => alert("Sonuç panoya kopyalandı! Sosyal medyada paylaşabilirsiniz."))
+                    .catch(err => {
+                        // Eski tarayıcılar için fallback
+                        const textArea = document.createElement('textarea');
+                        textArea.value = text + " " + window.location.href;
+                        document.body.appendChild(textArea);
+                        textArea.select();
+                        document.execCommand('copy');
+                        document.body.removeChild(textArea);
+                        alert("Sonuç panoya kopyalandı! Sosyal medyada paylaşabilirsiniz.");
+                    });
+            }
+        }
+
+        // Sosyal medya butonları
+        function shareSocial(platform) {
+            const iqScore = calculateScore();
+            const text = `IQ testi sonucum: ${iqScore}! Sen de kendi zeka seviyeni ölçmek ister misin?`;
+            const url = encodeURIComponent(window.location.href);
+            const encodedText = encodeURIComponent(text);
+            
+            let shareUrl;
+            
+            switch(platform) {
+                case 'facebook':
+                    shareUrl = `https://www.facebook.com/sharer/sharer.php?u=${url}`;
+                    break;
+                case 'twitter':
+                    shareUrl = `https://twitter.com/intent/tweet?text=${encodedText}&url=${url}`;
+                    break;
+                case 'whatsapp':
+                    shareUrl = `https://api.whatsapp.com/send?text=${encodedText}%20${url}`;
+                    break;
+                case 'instagram':
+                    alert("Instagram'da paylaşım için uygulama içinden paylaşım yapmanız gerekmektedir.");
+                    return;
+                default:
+                    return;
+            }
+            
+            window.open(shareUrl, '_blank', 'width=600,height=400');
+        }
+
+        // Sayfa yüklendiğinde testi başlat
+        window.onload = initializeTest;
+
+        // Mobil cihazlar için touch event optimizasyonu
+        document.addEventListener('touchstart', function() {}, {passive: true});
+    </script>
+</body>
+</html>
